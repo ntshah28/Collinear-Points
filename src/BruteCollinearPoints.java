@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /******************************************************************************
  *  BruteCollinearPoints.java                         *** STUDENT FILE ***
  *
@@ -31,6 +34,8 @@
 public class BruteCollinearPoints {
 
     // TODO: add your instance variables here
+    private ArrayList<LineSegment> found = new ArrayList<>();
+
 
     /**
      * Finds all line segments containing 4 points.
@@ -41,6 +46,41 @@ public class BruteCollinearPoints {
      */
     public BruteCollinearPoints(Point[] points) {
         // TODO
+        if(points==null) {throw new IllegalArgumentException("null");}
+        Point[] p = Arrays.copyOf(points,points.length);
+        for(int x = 0 ; x<points.length;x++) {
+            if(p[x] == (null)) {
+                throw new IllegalArgumentException("null");
+            }
+        }
+        Arrays.sort(p);
+        if(p.length<=1) {
+            return;
+        }
+
+        for (int z = 0; z < p.length; z++) {
+            if(z>0 && p[z].slopeTo(p[z-1])==Double.NEGATIVE_INFINITY) {
+                throw new IllegalArgumentException("repeat");
+            }
+        }
+
+        int n = p.length;
+
+        for(int i = 0; i<n;i++) {
+            for(int j =i+1; j<n;j++) {
+                double sij = p[i].slopeTo(p[j]);
+                for(int k =  j+1; k<n; k++) {
+                    if(p[i].slopeTo(p[k])!=sij) {
+                        continue;
+                    }
+                    for(int l = k+1; l<n;l++) {
+                        if(p[i].slopeTo(p[l])==sij) {
+                            found.add(new LineSegment(p[i],p[l]));
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /**
@@ -48,7 +88,7 @@ public class BruteCollinearPoints {
      */
     public int numberOfSegments() {
         // TODO: replace this line with your code
-        return 0;
+        return found.size();
     }
 
     /**
@@ -56,6 +96,11 @@ public class BruteCollinearPoints {
      */
     public LineSegment[] segments() {
         // TODO: replace this line with your code
-        return new LineSegment[0];
+        int s = numberOfSegments();
+        LineSegment[] ls = new LineSegment[s];
+        for(int i = 0 ; i<s;i++ ) {
+            ls[i] =found.get(i);
+        }
+        return ls;
     }
 }

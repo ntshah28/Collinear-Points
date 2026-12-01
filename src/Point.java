@@ -60,7 +60,15 @@ public class Point implements Comparable<Point> {
      */
     public double slopeTo(Point that) {
         /* YOUR CODE HERE */
-        return 0.0;
+        if(this.x==that.x&&this.y==that.y) {return Double.NEGATIVE_INFINITY;}
+        else if (this.x==that.x) {
+            return Double.POSITIVE_INFINITY;
+        }
+        else if(this.y == that.y) {
+            return 0.0;
+        }
+
+        return (double) (that.y - this.y) /(that.x-this.x);
     }
 
     /**
@@ -77,7 +85,19 @@ public class Point implements Comparable<Point> {
      */
     public int compareTo(Point that) {
         /* YOUR CODE HERE */
-        return 0;
+        if(that.y>this.y) {
+            return -1;
+        } else if (that.y<this.y) {
+            return 1;
+        } else {
+            if(that.x>this.x) {
+                return -1;
+            } else if (this.x>that.x){
+                return 1;
+            } else{
+                return 0;
+            }
+        }
     }
 
     /**
@@ -94,10 +114,13 @@ public class Point implements Comparable<Point> {
                 double slopeB = slopeTo(b);
                 if(slopeA<slopeB) {
                     return -1;
+                } else if(slopeA>slopeB) {
+                    return 1;
+                } else {
+                    return 0;
                 }
             }
-        }
-        return null;
+        };
     }
 
 
