@@ -1,3 +1,7 @@
+import java.security.PrivilegedAction;
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /******************************************************************************
  *  FastCollinearPoints.java                          *** STUDENT FILE ***
  *
@@ -44,7 +48,7 @@
 public class FastCollinearPoints {
 
     // TODO: add your instance variables here
-
+    private ArrayList<LineSegment> found = new ArrayList<>();
     /**
      * Finds all maximal line segments containing 4 or more points.
      *
@@ -54,6 +58,38 @@ public class FastCollinearPoints {
      */
     public FastCollinearPoints(Point[] points) {
         // TODO
+        if(points==null) {throw new IllegalArgumentException("null");}
+        Point[] p = Arrays.copyOf(points,points.length);
+        for(int x = 0 ; x<points.length;x++) {
+            if(p[x] == (null)) {
+                throw new IllegalArgumentException("null");
+            }
+        }
+
+
+        Arrays.sort(p);
+        if(p.length<=1) {
+            return;
+        }
+
+        for (int z = 0; z < p.length; z++) {
+            if(z>0 && p[z].slopeTo(p[z-1])==Double.NEGATIVE_INFINITY) {
+                throw new IllegalArgumentException("repeat");
+            }
+        }
+        double[] slopes = new double[p.length-1];
+        for(int k = 1; k<p.length;k++) {
+            slopes[k-1] = p[0].slopeTo(p[k]);
+        }
+        Arrays.sort(slopes);
+
+        int n = p.length;
+
+        for(int i = 0; i<n;i++) {
+            if(i+1<p.length) {
+
+            }
+        }
     }
 
     /**
