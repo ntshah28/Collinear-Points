@@ -87,7 +87,7 @@ public class FastCollinearPoints {
 
         for(int i = 0; i<n;i++) {
             if(i+1<p.length) {
-
+                
             }
         }
     }
